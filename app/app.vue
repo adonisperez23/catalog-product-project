@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { NuxtPage } from "#components";
+import { NuxtLayout, NuxtPage } from "#components";
 </script>
 
 <template>
-    <NuxtPage />
+    <NuxtLayout>
+        <NuxtPage />
+    </NuxtLayout>
 </template>

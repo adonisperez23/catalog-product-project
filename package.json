@@ -10,6 +10,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
     "@tailwindcss/vite": "^4.1.11",
     "nuxt": "^4.0.3",
     "tailwindcss": "^4.1.11",
