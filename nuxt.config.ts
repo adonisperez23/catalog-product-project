@@ -17,7 +17,7 @@ export default defineNuxtConfig({
         public: {
             supabaseUrl: process.env.NUXT_PUBLIC_SUPABASE_URL || "",
             supabaseAnonKey: process.env.NUXT_PUBLIC_SUPABASE_ANON_KEY || "",
-            crmApiBase: process.env.NUXT_PUBLIC_CRM_API_BASE || "http://localhost:8000",
+            erpApiBase: process.env.NUXT_PUBLIC_ERP_API_BASE || "http://localhost:8000",
         },
     },
     app: {
@@ -28,13 +28,13 @@ export default defineNuxtConfig({
     },
     nitro: {
         prerender: {
-            // Rutas dinámicas del CRM se resuelven en cliente (SPA fallback)
-            ignore: [/\/crm\/factura\//, /\/crm\/clientes\//, /\/crm\/productos\//, /\/crm\/egresos\//],
+            // Rutas dinámicas del ERP se resuelven en cliente (SPA fallback)
+            ignore: [/\/erp\/factura\//, /\/erp\/clientes\//, /\/erp\/productos\//, /\/erp\/egresos\//],
         },
     },
     routeRules: {
         // Rutas con params dinámicos: fallback al shell en hosting estático
-        "/crm/factura/**": { prerender: false },
-        "/crm/**": { ssr: true },
+        "/erp/factura/**": { prerender: false },
+        "/erp/**": { ssr: true },
     },
 });

@@ -7,7 +7,7 @@ create extension if not exists "uuid-ossp";
 create extension if not exists pg_trgm;
 
 -- ------------------------------------------------------------
--- Perfiles (usuarios del CRM) — sustituyen a django auth.User
+-- Perfiles (usuarios del ERP) — sustituyen a django auth.User
 -- ------------------------------------------------------------
 create type public.user_role as enum ('admin', 'empleado');
 

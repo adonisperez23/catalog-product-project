@@ -1,7 +1,7 @@
 <script setup lang="ts">
 definePageMeta({
     layout: false,
-    middleware: "crm-auth",
+    middleware: "erp-auth",
 });
 
 useSeoMeta({ title: "Página no encontrada", robots: "noindex" });
