@@ -127,46 +127,50 @@
                                 </div>
                                 <div
                                     v-if="_show_contornos"
-                                    v-for="(
-                                        contorno, index
-                                    ) in $store_manager.getSecondaryProducts(
-                                        'Contorno'
-                                    )"
-                                    :key="index"
-                                    class="flex justify-between items-center"
+                                    v-for="group in CONTONO_GROUPS"
+                                    :key="group.id"
+                                    class="flex flex-col gap-[8px]"
                                 >
-                                    <h5
-                                        :class="{
-                                            'text-[#D7D7D7]':
-                                                !$store_manager.product_selected.contornos.has(
-                                                    contorno.name
-                                                ) &&
-                                                $store_manager.product_selected
-                                                    .contornos.size === 3,
-                                        }"
+                                    <div
+                                        class="flex justify-between items-center"
                                     >
-                                        {{ contorno.name }}
-                                    </h5>
-                                    <CheckBox
-                                        :key="index"
-                                        @click="
-                                            $store_manager.product_selected.addContorno(
-                                                contorno.name
-                                            )
-                                        "
-                                        :checked="
-                                            $store_manager.product_selected.contornos.has(
-                                                contorno.name
-                                            )
-                                        "
-                                        :disabled="
-                                            !$store_manager.product_selected.contornos.has(
-                                                contorno.name
-                                            ) &&
-                                            $store_manager.product_selected
-                                                .contornos.size === 3
-                                        "
-                                    />
+                                        <h6 class="text-[#858589]">
+                                            {{ group.label }}
+                                        </h6>
+                                    </div>
+                                    <div
+                                        v-for="option in group.options"
+                                        :key="option"
+                                        class="flex justify-between items-center"
+                                    >
+                                        <h5
+                                            :class="{
+                                                'text-[#D7D7D7]':
+                                                    $store_manager.product_selected.isContornoDisabled(
+                                                        option
+                                                    ),
+                                            }"
+                                        >
+                                            {{ option }}
+                                        </h5>
+                                        <CheckBox
+                                            @click="
+                                                $store_manager.product_selected.selectContorno(
+                                                    option
+                                                )
+                                            "
+                                            :checked="
+                                                $store_manager.product_selected.contornos.has(
+                                                    option
+                                                )
+                                            "
+                                            :disabled="
+                                                $store_manager.product_selected.isContornoDisabled(
+                                                    option
+                                                )
+                                            "
+                                        />
+                                    </div>
                                 </div>
                             </div>
                             <div class="flex flex-col justify-center gap-[16px]">
@@ -402,6 +406,7 @@ import CloseIcon from "../icons/CloseIcon.vue";
 import CheckBox from "../buttons/CheckBox.vue";
 import ArrowDownIcon from "../icons/ArrowDownIcon.vue";
 import { Teleport } from "vue";
+import { CONTONO_GROUPS } from "~/types/contornos";
 
 const $emit = defineEmits(["close"]);
 

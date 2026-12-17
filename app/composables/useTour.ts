@@ -41,9 +41,9 @@ export const TOUR_BEATS: TourBeat[] = [
         emoji: "🥗",
         title: "Contornos (obligatorio)",
         bullets: [
-            "Marca **1, 2 o 3 contornos** (máximo **3**). Están **incluidos** en el precio.",
-            "Verás el aviso **Requerido** y el botón **Agregar** apagado hasta elegir al menos uno.",
-            "Si un contorno aparece en **gris**, es porque ya tienes los 3 seleccionados.",
+            "Marca hasta **3 contornos**: **1 por lista** (Base, Ensaladas, Papas, Plátanos, Granos). Están **incluidos** en el precio.",
+            "Al tocar otra opción de la **misma lista**, la **reemplaza**.",
+            "Verás el aviso **Requerido** y el botón **Agregar** apagado hasta elegir al menos uno; en **gris** = ya llevas 3.",
             "Al final tienes un campo **Nota** para detallar este plato (sin cebolla, bien cocido…).",
         ],
         hint: "¿Cerraste la ficha? Toca de nuevo cualquier plato para abrirla.",

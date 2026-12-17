@@ -1,4 +1,14 @@
 import { StoreManager } from "~/types/store_manager";
+import type { Product } from "~/types/Product";
+import { CONTONO_GROUPS } from "~/types/contornos";
+
+const contornos: Product[] = CONTONO_GROUPS.flatMap((group) =>
+    group.options.map((name) => ({
+        name,
+        price: 0,
+        type: "Contorno" as const,
+    })),
+);
 
 const store = ref<StoreManager>(
     new StoreManager(
@@ -49,7 +59,7 @@ const store = ref<StoreManager>(
                     "https://rlcms-fotos-producto.s3.sa-east-1.amazonaws.com/fotos-productos/polloalaplanchaweb.avif",
             },
             {
-                name: "Albondigas",
+                name: "Albondigas en salsa",
                 price: 6.99,
                 type: "Plato",
                 img_url:
@@ -216,19 +226,7 @@ const store = ref<StoreManager>(
             },
         ],
         [
-            { name: "Arroz", price: 0, type: "Contorno" },
-            { name: "Pasta", price: 0, type: "Contorno" },
-            { name: "Arepas asadas", price: 0, type: "Contorno" },
-            { name: "Ensalada cocida", price: 0, type: "Contorno" },
-            { name: "Ensalada verde", price: 0, type: "Contorno" },
-            { name: "Ensalada rallada", price: 0, type: "Contorno" },
-            { name: "Pure de papa", price: 0, type: "Contorno" },
-            { name: "Papas al vapor", price: 0, type: "Contorno" },
-            { name: "Papas al ajillo", price: 0, type: "Contorno" },
-            { name: "Papa frita", price: 0, type: "Contorno" },
-            { name: "Tajadas fritas", price: 0, type: "Contorno" },
-            { name: "Caraotas negras", price: 0, type: "Contorno" },
-            { name: "Frijoles", price: 0, type: "Contorno" },
+            ...contornos,
             { name: "Agua mineral 355ml", price: 1, type: "Bebida" },
             { name: "Cocacola 1 litro", price: 2.5, type: "Bebida" },
             { name: "Chinotto 1 litro", price: 2.5, type: "Bebida" },
@@ -239,7 +237,7 @@ const store = ref<StoreManager>(
             { name: "Jugo de fresa", price: 4, type: "Bebida" },
             { name: "Racion de papas fritas", price: 3, type: "Extra" },
             { name: "Sector Centro", price: 1, type: "Delivery" },
-            { name: "Sector Tipuro", price: 2, type: "Delivery" },
+            { name: "Sector Tipuro", price: 3, type: "Delivery" },
             { name: "Zona industrial", price: 3, type: "Delivery" },
             { name: "Sector Juanico", price: 2, type: "Delivery" },
             {

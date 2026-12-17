@@ -1,4 +1,5 @@
 import type { Product } from "./Product";
+import { groupOf, sortContornosByGroup } from "./contornos";
 
 export class ProductOrder {
     public product: Product;
@@ -43,9 +44,29 @@ export class ProductOrder {
         return this.product.name;
     }
 
-    addContorno(contorno: string) {
-        if (this.contornos.has(contorno)) this.contornos.delete(contorno);
-        else this.contornos.add(contorno);
+    selectContorno(contorno: string) {
+        if (this.contornos.has(contorno)) {
+            this.contornos.delete(contorno);
+            return;
+        }
+
+        if (this.contornos.size >= this.limit_contornos) return;
+
+        const group = groupOf(contorno);
+        if (group) {
+            for (const option of group.options) {
+                this.contornos.delete(option);
+            }
+        }
+
+        this.contornos.add(contorno);
+    }
+
+    isContornoDisabled(contorno: string): boolean {
+        return (
+            this.contornos.size >= this.limit_contornos &&
+            !this.contornos.has(contorno)
+        );
     }
 
     removeContorno(contorno: string) {
@@ -53,7 +74,7 @@ export class ProductOrder {
     }
 
     describirContornos() {
-        return Array.from(this.contornos).join(", ");
+        return sortContornosByGroup(this.contornos).join(", ");
     }
 
     addProduct(sum_amount: number = 1) {
